@@ -3,6 +3,7 @@ const summaryEl = document.getElementById("summary");
 const scheduleBodyEl = document.getElementById("schedule-body");
 const scheduleWarningEl = document.getElementById("schedule-warning");
 const resetDurationsButton = document.getElementById("reset-durations");
+const utcClockEl = document.getElementById("utc-clock");
 const timePickerDialog = document.getElementById("time-picker-dialog");
 const timePickerTitle = document.getElementById("time-picker-title");
 const timePickerHours = document.getElementById("time-picker-hours");
@@ -164,6 +165,17 @@ function registerServiceWorker() {
       // Ignore registration errors in unsupported contexts (for example file://).
     });
   });
+}
+
+function updateUtcClock() {
+  if (!utcClockEl) {
+    return;
+  }
+
+  const now = new Date();
+  const isoTime = now.toISOString();
+  utcClockEl.dateTime = isoTime;
+  utcClockEl.textContent = `${isoTime.slice(11, 19)} UTC`;
 }
 
 function normalizeClockValue(rawValue) {
@@ -1019,6 +1031,9 @@ resetDurationsButton?.addEventListener("click", () => {
 
 applyTheme();
 bindThemeControls();
+updateUtcClock();
+setInterval(updateUtcClock, 1000);
+document.addEventListener("visibilitychange", updateUtcClock);
 
 const persistedState = loadFormState();
 if (persistedState) {

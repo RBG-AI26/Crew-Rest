@@ -1,4 +1,4 @@
-const CACHE_NAME = "crew-rest-cache-v20";
+const CACHE_NAME = "crew-rest-cache-v21";
 const CORE_ASSETS = [
   "./",
   "./index.html",
