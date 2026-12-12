@@ -1,9 +1,9 @@
-const CACHE_NAME = "crew-rest-cache-v21";
+const CACHE_NAME = "crew-rest-cache-v22";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=22",
+  "./app.js?v=22",
   "./manifest.webmanifest",
   "./offline.html",
   "./icons/favicon-16.png",
